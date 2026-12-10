@@ -16,7 +16,11 @@ There is exactly one endpoint, so it is hard to call the wrong one.
 
 ### `GET /`
 
-Returns one random reason.
+Open `/` in a browser for the homepage. The same endpoint returns one random reason as JSON to API clients. To request JSON explicitly:
+
+```bash
+curl -H 'Accept: application/json' https://waas.syfq.my.id/
+```
 
 ```json
 {

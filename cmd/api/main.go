@@ -36,7 +36,7 @@ func main() {
 	r.Use(middleware.RateLimiter())
 
 	rh := app.ReasonHandler{DB: db}
-	r.GET("/", rh.RandomReasonHandler)
+	app.RegisterHomepage(r, rh.RandomReasonHandler)
 
 	r.Run(":" + cfg.AppPort)
 }
