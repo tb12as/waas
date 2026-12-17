@@ -1,6 +1,7 @@
 const button = document.querySelector("#get-reason");
 const reason = document.querySelector("#reason");
 const label = document.querySelector("#reason-label");
+const reasonID = document.querySelector("#reason-id");
 const status = document.querySelector("#reason-status");
 
 button.hidden = false;
@@ -26,7 +27,7 @@ button.addEventListener("click", async () => {
 
     const result = await response.json();
     if (response.status === 400 && result?.message === "No data") {
-      status.textContent = "No reason is available yet.";
+      status.textContent = "No reasons available. Try again later.";
       return;
     }
     if (!response.ok) {
@@ -36,12 +37,17 @@ button.addEventListener("click", async () => {
 
     const text = result?.data?.reason;
     if (typeof text !== "string" || !text.trim()) {
-      status.textContent = "No reason is available yet.";
+      status.textContent = "No reasons available. Try again later.";
       return;
     }
 
     label.textContent = "Random reason";
+    reasonID.textContent = "";
+    if (Number.isInteger(result.data.id)) {
+      reasonID.textContent = `No. ${String(result.data.id).padStart(4, "0")}`;
+    }
     reason.textContent = text;
+    reason.classList.toggle("long", text.length > 80);
     status.textContent = "";
   } catch {
     status.textContent = "Could not get a reason. Try again.";

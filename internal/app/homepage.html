@@ -14,6 +14,7 @@
     <nav aria-label="Main">
       <a href="#quickstart">Quickstart</a>
       <a href="#about">About</a>
+      <a href="https://github.com/tb12as/waas">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -21,63 +22,75 @@
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Why as a Service</h1>
-        <p class="intro">A small Go API that gives you a random reason.</p>
+        <p class="intro">A tiny Go API that gives you a random reason. What you do with it is up to you.</p>
       </div>
 
       <div class="reason">
-        <figure>
-          <figcaption id="reason-label">Example reason</figcaption>
-          <blockquote id="reason" aria-live="polite">Because you can always apologize later.</blockquote>
-        </figure>
-        <button id="get-reason" type="button" hidden>Get a reason</button>
+        <div class="ticket">
+          <figure>
+            <figcaption>
+              <span id="reason-label">Example reason</span>
+              <span id="reason-id">No. 0056</span>
+            </figcaption>
+            <blockquote id="reason" aria-live="polite">Because you can always apologize later.</blockquote>
+          </figure>
+          <div class="stub">
+            <button id="get-reason" type="button" hidden>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M2 6h3c5 0 8 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-3.5M14 9.5C16 7 17 6 19 6h3m-4-4 4 4-4 4"/>
+              </svg>
+              Get another reason
+            </button>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+        </div>
         <p id="reason-status" role="status"></p>
       </div>
     </section>
 
     <section class="section" id="quickstart" aria-labelledby="quickstart-title">
-      <h2 id="quickstart-title">Quickstart</h2>
-      <div class="quickstart-columns">
+      <div class="api">
         <div>
-          <h3>Call the API</h3>
-          <pre><code>curl -H 'Accept: application/json' \
+          <h2 id="quickstart-title">Quickstart</h2>
+          <p>Send a <code>GET</code> request to <code>/</code> with <code>Accept: application/json</code>. You’ll find the reason in <code>data.reason</code>.</p>
+        </div>
+        <div class="example">
+          <h3>Request</h3>
+          <pre><code>curl -H <span>'Accept: application/json'</span> \
   https://waas.syfq.my.id/</code></pre>
-          <p>Read the reason from <code>data.reason</code> in the JSON response.</p>
+          <h3>Example response</h3>
           <pre><code>{
   "status": 200,
-  "message": "Success",
+  "message": <span>"Success"</span>,
   "data": {
     "id": 56,
-    "reason": "Because you can always apologize later."
+    "reason": <span>"Because you can always apologize later."</span>
   }
 }</code></pre>
         </div>
-
-        <div>
-          <h3>Run it locally</h3>
-          <p>From the project directory, with Go 1.26+ and MySQL installed:</p>
-          <ol>
-            <li>Create a MySQL database. Copy <code>.env.example</code> to <code>.env</code> and set your database name and credentials.</li>
-            <li>Start the service. It creates the <code>reasons</code> table on startup.
-              <pre><code>go run cmd/api/main.go</code></pre>
-            </li>
-            <li>Insert a reason into your database.
-              <pre><code>INSERT INTO reasons (reason, created_at, updated_at)
-VALUES ('Because you can always apologize later.', NOW(), NOW());</code></pre>
-            </li>
-          </ol>
-          <p>Open <code>http://localhost:8080/</code> in your browser, or request JSON with <code>curl http://localhost:8080/</code>.</p>
-        </div>
       </div>
-    </section>
 
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About the project</h2>
-      <p>WaaS started as a project to learn Go, Gin, and GORM. MySQL stores the reasons and picks one at random with <code>ORDER BY RAND()</code>.</p>
+      <details>
+        <summary>Run it locally</summary>
+        <p>Install Go 1.26+ and MySQL, then open the project directory.</p>
+        <ol>
+          <li>Create a MySQL database. Copy <code>.env.example</code> to <code>.env</code> and set your database name and credentials.</li>
+          <li>Start the service. It creates the <code>reasons</code> table on startup.
+            <pre><code>go run cmd/api/main.go</code></pre>
+          </li>
+          <li>Insert a reason into your database.
+            <pre><code>INSERT INTO reasons (reason, created_at, updated_at)
+VALUES ('Because you can always apologize later.', NOW(), NOW());</code></pre>
+          </li>
+        </ol>
+        <p>Open <code>http://localhost:8080/</code> in your browser, or request JSON with <code>curl http://localhost:8080/</code>.</p>
+      </details>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <a href="https://github.com/tb12as/waas">Source on GitHub</a>
+  <footer class="section wrap" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About the project</h2>
+    <p>WaaS started as a project to learn Go, Gin, and GORM. MySQL stores the reasons and picks one at random with <code>ORDER BY RAND()</code>.</p>
   </footer>
 </body>
 </html>
